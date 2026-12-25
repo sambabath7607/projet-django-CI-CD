@@ -12,7 +12,7 @@ jobs:
       message: "le teste de fichier tester.yaml pass avec succès "
     steps:
       - name: message
-        run: echo   ${{ message }}
+        run: echo   $message
 
   CREATION-IMAGE :
     name: creation de l image docker
