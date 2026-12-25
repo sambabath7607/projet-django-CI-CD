@@ -52,6 +52,8 @@ jobs:
   #-----------------------------------------------------------------------------------------------
   CREATION-IMAGE :
     name: creation de l image docker
+
+    needs: tester_django
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
