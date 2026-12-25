@@ -1,6 +1,11 @@
 name: test du projet
 
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 
 jobs:
   tester_django:
@@ -36,9 +41,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
       - name: Lancer les tests
         run: python manage.py test
+
+  #-----------------------------------------------------------------------------------------------
+  CREATION-IMAGE :
+    name: creation de l image docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: COPY du code
+        uses: actions/checkout@v4
+
+      - name: doker build
+        run: docker build -t mon-projet:1.0.0  .
+
+
+
+    #-----------------------------------------------------------------------------------------------
