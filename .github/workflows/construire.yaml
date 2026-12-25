@@ -18,7 +18,7 @@ jobs:
     name: creation de l image docker
 
 
-    needs: [tester_django , construire ]
+    needs: [ construire ]
 
     runs-on: ubuntu-latest
     timeout-minutes: 20
