@@ -1,1 +1,14 @@
+name: test du projet
 
+on: push
+
+jobs:
+  tester_django:
+    runs-on: ubuntu-latest
+    steps:
+      - name: COPIER LE CODE
+        uses: actions/checkout@v4
+      - name: installer python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
