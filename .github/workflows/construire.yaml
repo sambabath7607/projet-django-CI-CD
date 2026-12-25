@@ -1,1 +1,45 @@
+on:
+  workflow_run:
+    workflows: ["test du projet"]
+    types: [completed]
+    branches: [main]
 
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    env:
+      message: "le teste de fichier tester.yaml pass avec succès "
+    steps:
+      - name: message
+        run: echo   ${{message }}
+
+  CREATION-IMAGE :
+    name: creation de l image docker
+
+
+    needs: [tester_django , construire ]
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: COPY du code
+        uses: actions/checkout@v4
+
+      - name: doker build
+        run: docker build -t ghcr.io/${{github.repository_owner}}/mon-projet:1.0.0  .
+
+      - name: Connexion à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: publier  l' image
+        run: docker push ghcr.io/${{ github.repository_owner }}/mon-projet:1.0.0
+
+
+    #-----------------------------------------------------------------------------------------------
