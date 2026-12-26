@@ -31,6 +31,7 @@ DEBUG = os.environ.get("DEBUG", "0") == "1"
 
 
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
+CSRF_TRUSTED_ORIGINS = os.environ.get("CSRF_TRUSTED_ORIGINS", "http://localhost").split(",")
 
 FORCE_SCRIPT_NAME = os.environ.get("FORCE_SCRIPT_NAME")
 
