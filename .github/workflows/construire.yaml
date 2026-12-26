@@ -1,3 +1,4 @@
+name: construction de l'image
 on:
   workflow_run:
     workflows: ["test du projet"]
@@ -16,10 +17,7 @@ jobs:
 
   CREATION-IMAGE :
     name: creation de l image docker
-
-
     needs: [ construire ]
-
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
