@@ -1,5 +1,7 @@
-from django.urls import path
+from django.contrib import admin
+from django.urls import path, include
 
-from boutique.views import accueil
-
-urlpatterns = [path("", accueil)]
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("boutique.urls")),
+]

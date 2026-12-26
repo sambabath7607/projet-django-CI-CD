@@ -12,7 +12,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 import os
 from pathlib import Path
-
+from dotenv import load_dotenv
+load_dotenv()
 from django.conf.global_settings import FORCE_SCRIPT_NAME
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,6 +28,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "dev-seulement")
 
 # DEBUG=1 pour voir les erreurs en local
 DEBUG = os.environ.get("DEBUG", "0") == "1"
+
 
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
 
