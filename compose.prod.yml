@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
 
   web:
-    image: ghcr.io/sambabath7607/mon-projet:1.0.0
+    image: ghcr.io/sambabath7607/mon-projet:${{TAG}}
     env_file:
       - .env
     ports:
