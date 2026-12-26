@@ -24,10 +24,12 @@ jobs:
       contents: read
       packages: write
     env:
-      TAG: ${{github.event.worflow_run.head_sha}}
+      TAG: ${{github.event.workflow_run.head_sha}}
     steps:
       - name: COPY du code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: doker build
         run: docker build -t ghcr.io/${{github.repository_owner}}/mon-projet:$TAG  .
