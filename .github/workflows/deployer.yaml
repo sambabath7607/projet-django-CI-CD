@@ -1,1 +1,41 @@
 
+name: déploiement
+
+on:
+  workflow_run:
+    workflows: ["construction de l'image"]
+    types: [completed]
+    branches: [main]
+jobs:
+  deployer:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: read
+    steps:
+      - name: Copier le code
+        uses: actions/checkout@v4
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_CLE_PRIVATE }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
+      - name: COPIER LE COMPOSE.PROD.YML
+        run: |
+          ssh -i ~/.ssh/id_deploy ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} "mkdir -p ~/mon-projet"
+          scp -i ~/.ssh/id_deploy compose.prod.yaml ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:~/mon-projet/compose.yaml 
+
+      - name: Déployer sur le serveur
+        run: |
+          ssh -i ~/.ssh/id_deploy ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} "
+            set -e
+            mkdir -p ~/mon-projet
+            cd ~/mon-projet
+            
+            echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            docker compose pull web
+            docker compose up -d
+            docker compose exec -T web python manage.py migrate
+          "

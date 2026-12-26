@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: testeur
+      POSTGRES_PASSWORD: motdepasse
+      POSTGRES_DB: boutique
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testeur -d boutique"]
+      interval: 5s
+      retries: 10
+
+  web:
+    image:  ghcr.io/sambabath7607/mon-projet:1.0.0
+    environment:
+      DB_HOST: db
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
