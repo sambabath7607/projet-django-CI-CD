@@ -1,0 +1,26 @@
+name: version de release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  etiqueter:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/mon-projet
+    steps:
+      - name: connexion à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: donner le nom de la version
+        run: |
+          docker pull $IMAGE:${{ github.sha }}
+          docker tag $IMAGE:${{ github.sha }} $IMAGE:${{ github.ref_name }}
+          docker push $IMAGE:${{ github.ref_name }}
