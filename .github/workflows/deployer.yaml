@@ -3,9 +3,9 @@ name: déploiement
 
 on:
   workflow_run:
-    workflows: ["construction de l'image"]
+    workflows: ["version de release"]
     types: [completed]
-    branches: [main]
+
 jobs:
   deployer:
     if: github.event.workflow_run.conclusion == 'success'
@@ -33,7 +33,7 @@ jobs:
             set -e
             mkdir -p ~/mon-projet
             cd ~/mon-projet
-            export TAG=${{ github.event.workflow_run.head_sha }}  
+            export TAG=${{ github.event.workflow_run.head_branch }}  
             echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker compose pull web
             docker compose up -d
