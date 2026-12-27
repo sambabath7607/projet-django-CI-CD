@@ -42,4 +42,4 @@ jobs:
       - name: vérifier que le site répond
         run: |
           sleep 10
-          curl -f https://shop.batchcodeia.com/cicd/
+          curl -f https://shop.batchcodeia.com/CI_CD/
